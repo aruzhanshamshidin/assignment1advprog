@@ -95,4 +95,4 @@ Nothing found in class.
 
 - Nothing marked weak today.
 
-
+After the checkpoint I made two changes. First, I renamed the unclear name `sc` to `scanner` in `bank/menu.go` and `library/menu.go` (18 places), so the name says what the variable is. Second, `gofmt -l .` showed that `shapes/shapes.go` was not formatted, so I ran `gofmt -w .` to fix it. After both changes `gofmt -l .` and `go vet ./...` print nothing, and `go run .` still works. I committed the changes.

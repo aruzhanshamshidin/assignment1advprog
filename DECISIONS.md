@@ -18,4 +18,81 @@ A Go map does not remember the order, and my code sorts by ID instead. I would a
 
 ## 5. Checkpoint
 
-I could not come to the week 2 practice, so this was a self-check. I ran the five checks: `go run .` starts and `go vet ./...` prints nothing; adding B1 twice gives "book with ID B1 already exists" and borrowing B7 gives "book B7 not found"; the 3-4-5 triangle prints area 6.00 and perimeter 12.00; deposit 0 and withdraw 500 with balance 100 are both refused, and the history shows only the successful operations. For check 5, the clearest name is `AddBook` (it says exactly what it does) and the least clear name was `sc` (the scanner variable in `library/menu.go` and `bank/menu.go`). After the self-check I renamed `sc` to `scanner` in both files and committed it.
+## Checkpoint – week 2 practice, 20.12.2026
+
+Aruzhan Shamshidin, se-2502. Reviewer: baga.
+
+### Summary
+
+- Ping-pong: answered 3 card(s) (✓ 3, ~ 0, ✗ 0), asked or judged 3.
+- Sabotage: found the bug in 1:56, 2 hint(s) – Deposit loses its star.
+- Change race: Employees in order – 3/3 tests in 5:32.
+- Recall: 5 of 5 answers about my code exactly right.
+
+### Official check (A1 handout)
+
+| #   | Check                | Result | Note |
+| --- | -------------------- | ------ | ---- |
+| 1   | go run, menu, go vet | Passed | –    |
+| 2   | Library errors       | Passed | –    |
+| 3   | Shapes 3-4-5         | Passed | –    |
+| 4   | Bank edge cases      | Passed | –    |
+
+- The clearest name, and why: ReturnBook the book is back
+- The least clear name, and why: printhistory why its needed
+
+#### Requirements sweep
+
+| ID  | Requirement                                                                       | Result | Note |
+| --- | --------------------------------------------------------------------------------- | ------ | ---- |
+| P1  | Four lowercase packages; only main.go has package main                            | OK     | –    |
+| P2  | go run . works and go vet ./... is clean                                          | OK     | –    |
+| L1  | Book has ID (string), Title, Author, IsBorrowed (bool)                            | OK     | –    |
+| L2  | Library keeps a map[string]Book; NewLibrary() *Library makes the map              | OK     | –    |
+| L3  | AddBook refuses a duplicate ID                                                    | OK     | –    |
+| L4  | BorrowBook refuses a missing or already borrowed book                             | OK     | –    |
+| L5  | ReturnBook refuses a missing or not borrowed book                                 | OK     | –    |
+| L6  | ListAvailableBooks shows only books that are not borrowed                         | OK     | –    |
+| L7  | Menu: Add, Borrow, Return, List available, Back                                   | OK     | –    |
+| S1  | Shape interface with Area() and Perimeter() (float64)                             | OK     | –    |
+| S2  | Rectangle, Circle, Square, Triangle implement Shape; triangle uses Heron          | OK     | –    |
+| S3  | One []Shape loop prints type, area, perimeter with 2 decimals                     | OK     | –    |
+| C1  | Employee interface with GetDetails() string                                       | OK     | –    |
+| C2  | FullTimeEmployee and PartTimeEmployee both implement Employee                     | OK     | –    |
+| C3  | Company keeps map[uint64]Employee; NewCompany() *Company                          | OK     | –    |
+| C4  | AddEmployee refuses a duplicate ID                                                | OK     | –    |
+| C5  | ListEmployees prints the details of every employee                                | OK     | –    |
+| B1  | BankAccount has AccountNumber, HolderName, Balance (float64), a transaction slice | OK     | –    |
+| B2  | Deposit refuses 0 and negative amounts                                            | OK     | –    |
+| B3  | Withdraw refuses 0, negative and more than the balance                            | OK     | –    |
+| B4  | GetBalance() returns the balance                                                  | OK     | –    |
+| B5  | Only successful operations go into the history                                    | OK     | –    |
+| B6  | Menu: Deposit, Withdraw, Balance, Transaction history, Back                       | OK     | –    |
+
+### Fix before Sunday 23:59
+
+Nothing found in class.
+
+### Ping-pong cards I answered
+
+| Card                     | Req. | Topic                 | Result | My prediction                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Did what A1 asks |
+| ------------------------ | ---- | --------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| A book that is not there | L4   | Errors and edge cases | ✓      | Borrow with ID X9 (never added): Expected output: Error: book not found Return with ID B1 (exists, not borrowed): Expected output: Error: book is not borrowed Actual output after running both: Borrow X9: Error: book not found — matched prediction. Return B1: Error: book is not borrowed — matched prediction.                                                                                                                                                                                                                            | –                |
+| Who prints the error?    | L4   | Errors and edge cases | ✓      | –                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | –                |
+| go vet                   | P2   | Packages and names    | ✓      | Before running anything, my prediction is that go vet ./... will print nothing (no warnings or errors) for the clean project, because all format verbs and package usages look correct. After adding fmt.Printf("%d\n", "x") to main and running go vet ./... again, I predict it will report a format mismatch error saying that Printf format %d expects an integer argument, not a string (something like fmt.Printf format %d has arg "x" of wrong type string). After removing that line, go vet ./... should go back to printing nothing. | yes              |
+
+### Recall – my code from memory
+
+| Question                                                                       | My answer                                                                                                                                               | Result |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| The exact name and type of the field where BankAccount keeps its transactions. | Transactions, type []Transaction (a slice of Transaction structs).                                                                                      | ✓      |
+| The exact error message when you borrow a book that does not exist.            | book B7 not found (the typed ID goes in place of B7).                                                                                                   | ✓      |
+| Which of your BankAccount methods have a pointer receiver?                     | Deposit, Withdraw and GetBalance, all declared as (a *BankAccount). Deposit and Withdraw need the pointer because they change Balance and Transactions. | ✓      |
+| How does your Shapes loop print the type name (Rectangle, Circle…)?            | strings.TrimPrefix(fmt.Sprintf("%T", s), "shapes."). %T prints the type with its package (shapes.Rectangle), and TrimPrefix removes shapes.             | ✓      |
+| Key type and value type of the map in Company.                                 | map[uint64]Employee: the key is uint64 and the value is the Employee interface                                                                          | ✓      |
+
+### To revise before the Defence Quiz
+
+- Nothing marked weak today.
+
+

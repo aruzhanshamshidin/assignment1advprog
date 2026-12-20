@@ -1,9 +1,5 @@
 # AI Usage
 
-**What I used it for:**
-
-# AI Usage
-
 **How I used AI:**
 - To explain Go concepts that were new to me (packages, structs, methods, value vs. pointer receivers, maps, slices, interfaces, and error handling), often by comparing them to languages I already know.
 - To get initial examples and guidance on how to structure the four packages (`library`, `shapes`, `company`, `bank`) and `main.go`.

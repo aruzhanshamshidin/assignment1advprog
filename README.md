@@ -9,7 +9,7 @@ A small Go module with four packages: `library`, `shapes`, `company` and `bank`.
 2. Open a terminal in the `assignment1` folder.
 3. Run:
 
-```
+``` 
 go run .
 ```
 

@@ -7,28 +7,28 @@ import (
 	"strings"
 )
 
-func ask(sc *bufio.Scanner, question string) string {
+func ask(scanner *bufio.Scanner, question string) string {
 	fmt.Print(question)
-	sc.Scan()
-	return strings.TrimSpace(sc.Text())
+	scanner.Scan()
+	return strings.TrimSpace(scanner.Text())
 }
 
 // askAmount asks for a number and converts the text to float64
-func askAmount(sc *bufio.Scanner) (float64, error) {
-	text := ask(sc, "Amount: ")
+func askAmount(scanner *bufio.Scanner) (float64, error) {
+	text := ask(scanner, "Amount: ")
 	return strconv.ParseFloat(text, 64)
 }
 
 // Run shows the bank menu until the user chooses 0
-func Run(acc *BankAccount, sc *bufio.Scanner) {
+func Run(acc *BankAccount, scanner *bufio.Scanner) {
 	for {
 		fmt.Printf("\n=== Bank (%s, %s) ===\n", acc.AccountNumber, acc.HolderName)
 		fmt.Println("1. Deposit 2. Withdraw 3. Balance 4. History 0. Back")
-		choice := ask(sc, "> ")
+		choice := ask(scanner, "> ")
 
 		switch choice {
 		case "1", "2":
-			amount, err := askAmount(sc)
+			amount, err := askAmount(scanner)
 			if err != nil {
 				fmt.Println("Error: please type a number")
 				continue
